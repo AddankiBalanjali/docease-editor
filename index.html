@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DocEase Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+<button onclick="logout()">Logout</button>
+
+<h1>DocEase – Online Word & Image Editor</h1>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+    <button onclick="format('bold')">B</button>
+    <button onclick="format('italic')">I</button>
+    <button onclick="format('underline')">U</button>
+
+    <select onchange="format('fontSize', this.value)">
+        <option value="">Size</option>
+        <option value="2">Small</option>
+        <option value="3">Normal</option>
+        <option value="5">Large</option>
+        <option value="7">XL</option>
+    </select>
+
+    <input type="color" onchange="format('foreColor', this.value)">
+
+    <button onclick="format('justifyLeft')">Left</button>
+    <button onclick="format('justifyCenter')">Center</button>
+    <button onclick="format('justifyRight')">Right</button>
+
+    <button onclick="format('insertUnorderedList')">• List</button>
+    <button onclick="format('insertOrderedList')">1. List</button>
+
+    <button onclick="insertTable()">Table</button>
+    <button onclick="toggleDark()">Dark</button>
+
+    <input type="file" id="imageInput" accept="image/*" onchange="insertImage()">
+</div>
+
+<!-- EDITOR -->
+<div id="editor" contenteditable="true">
+    Start typing here...
+</div>
+
+<button onclick="saveText()">TXT</button>
+<button onclick="savePDF()">PDF</button>
+<button onclick="saveDOC()">DOC</button>
+
+<hr>
+
+<h2>Simple Canva Image Editor</h2>
+
+<input type="file" accept="image/*" onchange="loadImage(event)"><br><br>
+
+<canvas id="canvas"></canvas><br>
+
+<button onclick="rotateImage(-90)">Rotate Left</button>
+<button onclick="rotateImage(90)">Rotate Right</button><br><br>
+
+<label>Resize</label>
+<input type="range" min="50" max="150" value="100" onchange="resizeImage(this.value)"><br><br>
+
+<button onclick="applyFilter('grayscale')">Grayscale</button>
+<button onclick="applyFilter('brightness')">Brightness</button><br><br>
+
+<button onclick="downloadImage()">Download Image</button>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
